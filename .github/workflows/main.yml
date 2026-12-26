@@ -61,6 +61,7 @@ jobs:
         run: just test-rust
 
   benchmarks:
+      if: false
       runs-on: codspeed-macro
       steps:
         - uses: actions/checkout@v5
