@@ -9,6 +9,8 @@ on:
   push:
     tags:
       - '*'
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -80,6 +82,7 @@ jobs:
   musllinux:
     runs-on: ${{ matrix.platform.runner }}
     strategy:
+      fail-fast: false
       matrix:
         platform:
           # Unlike the `linux` job, all musllinux targets - including aarch64, even on a
